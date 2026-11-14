@@ -8,7 +8,7 @@ import {
 } from '../components/ProjectPreviews'
 
 export const personalInfo = {
-  name: 'Narcisse Bertrand Tang Eloumou',
+  name: 'TANG ELOUMOU Narcisse Bertrand',
   shortName: 'Beker',
   title: 'Développeur Web — Frontend & Backend',
   email: 'eloumounarcisse@gmail.com',
@@ -201,7 +201,7 @@ export const content = {
     eyebrow: 'DÉVELOPPEUR WEB — FRONTEND & BACKEND',
     greeting: 'Construire des solutions utiles,',
     headline: 'comprendre chaque ligne de code.',
-    intro: 'Je suis Narcisse Bertrand Tang Eloumou (Beker), diplômé en Génie Logiciel de l’Institut Africain d’Informatique (IAI). Je conçois des applications web modernes, fiables et performantes (React, Next.js, Node.js, SQL & MongoDB), avec une attention rigoureuse portée à la logique métier et à la qualité du code.',
+    intro: 'Je suis TANG ELOUMOU Narcisse Bertrand (Beker), diplômé en Génie Logiciel de l’Institut Africain d’Informatique (IAI). Je conçois des applications web modernes, fiables et performantes (React, Next.js, Node.js, SQL & MongoDB), avec une attention rigoureuse portée à la logique métier et à la qualité du code.',
     primary: 'Découvrir mes projets',
     secondary: 'Me contacter',
     location: 'Yaoundé, Cameroun · Ouvert aux opportunités',
