@@ -42,8 +42,7 @@ describe('responsive CSS contracts', () => {
     expect(hasRule(mobile, '.menu-toggle', 'display: inline-flex')).toBe(true)
     expect(hasRule(mobile, '.main-nav.is-open', 'display: flex')).toBe(true)
     expect(hasRule(mobile, '.hero-section', 'grid-template-columns: 1fr')).toBe(true)
-    expect(hasRule(mobile, '.projects-grid', 'grid-template-columns: 1fr')).toBe(true)
-    expect(/\\.skills-grid,\\s*\\.projects-grid\\s*\\{[^}]*grid-template-columns:\\s*1fr/.test(mobile)).toBe(true)
+    expect(/\.skills-grid,\s*\.projects-grid\s*\{[^}]*grid-template-columns:\s*1fr/.test(mobile)).toBe(true)
   })
 
   it('stacks contact fields and actions on narrow screens', () => {
