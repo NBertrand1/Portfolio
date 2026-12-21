@@ -38,7 +38,7 @@ export default function Contact({ t, personalInfo }) {
       t.formEmailLabel + ': ' + email,
       '',
       message,
-    ].join('\\n')
+    ].join('\n')
 
     if (channel === 'email') {
       window.location.href = buildMailtoUrl(personalInfo.email, subject, fullMessage)
@@ -46,7 +46,7 @@ export default function Contact({ t, personalInfo }) {
     }
 
     if (channel === 'whatsapp') {
-      const whatsappUrl = `${personalInfo.whatsappUrl}?text=${encodeURIComponent(subject + '\\n\\n' + fullMessage)}`
+      const whatsappUrl = `${personalInfo.whatsappUrl}?text=${encodeURIComponent(subject + '\n\n' + fullMessage)}`
       window.open(whatsappUrl, '_blank', 'noopener,noreferrer')
     }
   }
