@@ -35,7 +35,7 @@ describe('Navbar', () => {
     expect(screen.getByRole('navigation', { name: 'Navigation principale' })).toBeTruthy()
     expect(screen.getAllByRole('link')).toHaveLength(7)
     expect(screen.getByRole('link', { name: 'Télécharger mon CV' }).getAttribute('href'))
-      .toBe('/Portfolio/CV-TANG-ELOUMOU.pdf')
+      .toBe(`${import.meta.env.BASE_URL}${personalInfo.cvFileName}`)
   })
 
   it('exposes the mobile menu state and requests it to open', async () => {
