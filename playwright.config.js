@@ -2,6 +2,7 @@ import { defineConfig } from '@playwright/test'
 
 export default defineConfig({
   testDir: './tests/e2e',
+  testMatch: '**/*.pw.js',
   fullyParallel: true,
   reporter: 'list',
   timeout: 30_000,
