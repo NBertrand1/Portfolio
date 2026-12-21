@@ -48,6 +48,23 @@ describe('Contact', () => {
     expect(features).toContain('noreferrer')
   })
 
+  it('builds the email destination with encoded subject and complete message', async () => {
+    const user = userEvent.setup()
+    render(<Contact t={content.fr} personalInfo={personalInfo} />)
+
+    await fillRequiredFields(user)
+    const locationSetter = vi.spyOn(window.location, 'href', 'set')
+    await user.click(screen.getByRole('button', { name: content.fr.formEmailAction }))
+
+    expect(locationSetter).toHaveBeenCalledOnce()
+    const destination = locationSetter.mock.calls[0][0]
+    expect(destination).toContain(`mailto:${personalInfo.email}`)
+    expect(destination).toContain(encodeURIComponent('Prise de contact'))
+    expect(destination).toContain(encodeURIComponent('Camille Exemple'))
+    expect(destination).toContain(encodeURIComponent('camille@example.com'))
+    expect(destination).toContain(encodeURIComponent('Bonjour, je souhaite échanger au sujet de votre portfolio.'))
+  })
+
   it('does not open a contact channel when the form is invalid', async () => {
     const user = userEvent.setup()
     const openSpy = vi.spyOn(window, 'open').mockReturnValue(null)
