@@ -56,11 +56,13 @@ test('opens and closes the mobile navigation through its accessible control', as
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/Portfolio/')
 
-  const menuButton = page.getByRole('button', { name: 'Ouvrir le menu de navigation' })
+  const menuButton = page.locator('.menu-toggle')
   const navigation = page.getByRole('navigation', { name: 'Navigation principale' })
 
+  await expect(menuButton).toHaveAttribute('aria-label', 'Ouvrir le menu de navigation')
   await expect(menuButton).toHaveAttribute('aria-expanded', 'false')
   await menuButton.click()
+  await expect(menuButton).toHaveAttribute('aria-label', 'Fermer le menu de navigation')
   await expect(menuButton).toHaveAttribute('aria-expanded', 'true')
   await expect(navigation).toBeVisible()
 
