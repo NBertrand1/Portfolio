@@ -1,33 +1,7 @@
 import { expect, test } from '@playwright/test'
 
-test.beforeEach(async ({ page }) => {
-  // Keep the real GitHub Pages URL in the browser while serving the matching
-  // generated HTML file from Vite's local preview directory.
-  await page.route('**/*', async (route) => {
-    const url = new URL(route.request().url())
-    if (url.origin !== 'http://127.0.0.1:4173') {
-      await route.continue()
-      return
-    }
-
-    if (url.pathname === '/Portfolio/' || url.pathname === '/Portfolio/en/') {
-      const file = url.pathname.endsWith('/en/') ? 'dist/en/index.html' : 'dist/index.html'
-      await route.fulfill({ path: file })
-      return
-    }
-
-    if (url.pathname.startsWith('/Portfolio/')) {
-      url.pathname = url.pathname.slice('/Portfolio'.length) || '/'
-      await route.continue({ url: url.toString() })
-      return
-    }
-
-    await route.continue()
-  })
-})
-
 test('switches between the French and English application pages', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/Portfolio/')
   await expect(page.getByRole('heading', { name: 'À propos de mon parcours' })).toBeVisible()
 
   await page.getByRole('button', { name: /Passer en anglais/ }).click()
@@ -40,7 +14,7 @@ test('switches between the French and English application pages', async ({ page 
 })
 
 test('keeps navigation, grids and page width correct across responsive breakpoints', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/Portfolio/')
 
   for (const width of [320, 390, 600, 760, 761, 900, 901, 1440]) {
     await page.setViewportSize({ width, height: 900 })
@@ -80,7 +54,7 @@ test('keeps navigation, grids and page width correct across responsive breakpoin
 
 test('opens and closes the mobile navigation through its accessible control', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
-  await page.goto('/')
+  await page.goto('/Portfolio/')
 
   const menuButton = page.getByRole('button', { name: 'Ouvrir le menu de navigation' })
   const navigation = page.getByRole('navigation', { name: 'Navigation principale' })
