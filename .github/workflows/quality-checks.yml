@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [main, "ci/**", "feature/**", "chore/**"]
+    branches: [main, "ci/**", "feature/**", "chore/**", "maintenance/**"]
 
 permissions:
   contents: read
@@ -28,6 +28,9 @@ jobs:
 
       - name: Run ESLint
         run: npm run lint
+
+      - name: Run functional tests
+        run: npm run test
 
       - name: Build production bundle
         run: npm run build

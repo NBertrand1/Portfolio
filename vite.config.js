@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite'
+import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react-swc'
 import tailwindcss from '@tailwindcss/vite'
 
@@ -14,5 +14,16 @@ export default defineConfig({
         en: 'en/index.html',
       },
     },
+  },
+  test: {
+    environment: 'jsdom',
+    environmentOptions: {
+      jsdom: {
+        url: 'http://localhost/Portfolio/',
+      },
+    },
+    setupFiles: ['./tests/setup.js'],
+    clearMocks: true,
+    restoreMocks: true,
   },
 })
