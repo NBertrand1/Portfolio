@@ -41,6 +41,13 @@ jobs:
       - name: Validate production pages and local assets
         run: node scripts/check-build.mjs
 
+      - name: Prepare GitHub Pages base path for browser tests
+        run: |
+          mkdir -p dist/Portfolio
+          cp dist/index.html dist/Portfolio/index.html
+          cp -R dist/assets dist/Portfolio/assets
+          cp -R dist/en dist/Portfolio/en
+
       - name: Install Chromium for browser checks
         run: npx --no-install playwright install chromium
 
