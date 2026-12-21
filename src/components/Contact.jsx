@@ -5,6 +5,7 @@ import {
   LinkedInIcon,
   ArrowUpRightIcon,
 } from './Icons'
+import { buildMailtoUrl } from '../utils/contact'
 
 export default function Contact({ t, personalInfo }) {
   function handleSubmit(event) {
@@ -37,17 +38,15 @@ export default function Contact({ t, personalInfo }) {
       t.formEmailLabel + ': ' + email,
       '',
       message,
-    ].join('\n')
-    const encodedSubject = encodeURIComponent(subject)
-    const encodedMessage = encodeURIComponent(fullMessage)
+    ].join('\\n')
 
     if (channel === 'email') {
-      window.location.href = `mailto:${personalInfo.email}?subject=${encodedSubject}&body=${encodedMessage}`
+      window.location.href = buildMailtoUrl(personalInfo.email, subject, fullMessage)
       return
     }
 
     if (channel === 'whatsapp') {
-      const whatsappUrl = `${personalInfo.whatsappUrl}?text=${encodeURIComponent(subject + '\n\n' + fullMessage)}`
+      const whatsappUrl = `${personalInfo.whatsappUrl}?text=${encodeURIComponent(subject + '\\n\\n' + fullMessage)}`
       window.open(whatsappUrl, '_blank', 'noopener,noreferrer')
     }
   }
