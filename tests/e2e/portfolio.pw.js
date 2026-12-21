@@ -27,7 +27,7 @@ test.beforeEach(async ({ page }) => {
 })
 
 test('switches between the French and English application pages', async ({ page }) => {
-  await page.goto('/Portfolio/')
+  await page.goto('/')
   await expect(page.getByRole('heading', { name: 'À propos de mon parcours' })).toBeVisible()
 
   await page.getByRole('button', { name: /Passer en anglais/ }).click()
@@ -40,7 +40,7 @@ test('switches between the French and English application pages', async ({ page 
 })
 
 test('keeps navigation, grids and page width correct across responsive breakpoints', async ({ page }) => {
-  await page.goto('/Portfolio/')
+  await page.goto('/')
 
   for (const width of [320, 390, 600, 760, 761, 900, 901, 1440]) {
     await page.setViewportSize({ width, height: 900 })
@@ -80,7 +80,7 @@ test('keeps navigation, grids and page width correct across responsive breakpoin
 
 test('opens and closes the mobile navigation through its accessible control', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
-  await page.goto('/Portfolio/')
+  await page.goto('/')
 
   const menuButton = page.getByRole('button', { name: 'Ouvrir le menu de navigation' })
   const navigation = page.getByRole('navigation', { name: 'Navigation principale' })
