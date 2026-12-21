@@ -68,7 +68,7 @@ describe('Contact', () => {
         `${content.fr.formEmailLabel}: camille@example.com`,
         '',
         'Bonjour, je souhaite échanger au sujet de votre portfolio.',
-      ].join('\\n'),
+      ].join('\n'),
     )
     expect(window.location.hash).toBe('#mailto-test')
   })
