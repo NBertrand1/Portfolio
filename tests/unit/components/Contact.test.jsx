@@ -3,6 +3,11 @@ import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import Contact from '../../../src/components/Contact'
 import { content, personalInfo } from '../../../src/data/portfolioData'
+import { buildMailtoUrl } from '../../../src/utils/contact'
+
+vi.mock('../../../src/utils/contact', () => ({
+  buildMailtoUrl: vi.fn(() => '#mailto-test'),
+}))
 
 describe('Contact', () => {
   afterEach(() => {
@@ -46,6 +51,26 @@ describe('Contact', () => {
     expect(target).toBe('_blank')
     expect(features).toContain('noopener')
     expect(features).toContain('noreferrer')
+  })
+
+  it('delegates a valid email submission to the mailto URL builder', async () => {
+    const user = userEvent.setup()
+    render(<Contact t={content.fr} personalInfo={personalInfo} />)
+
+    await fillRequiredFields(user)
+    await user.click(screen.getByRole('button', { name: content.fr.formEmailAction }))
+
+    expect(buildMailtoUrl).toHaveBeenCalledWith(
+      personalInfo.email,
+      'Prise de contact',
+      [
+        `${content.fr.formNameLabel}: Camille Exemple`,
+        `${content.fr.formEmailLabel}: camille@example.com`,
+        '',
+        'Bonjour, je souhaite échanger au sujet de votre portfolio.',
+      ].join('\\n'),
+    )
+    expect(window.location.hash).toBe('#mailto-test')
   })
 
   it('does not open a contact channel when the form is invalid', async () => {
