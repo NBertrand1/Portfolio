@@ -1,16 +1,27 @@
 import { expect, test } from '@playwright/test'
 
 test.beforeEach(async ({ page }) => {
-  // GitHub Pages publishes the site below /Portfolio/, while Vite preview
-  // serves the dist directory from /. Keep the browser URL realistic and
-  // map only the local preview requests to the corresponding dist paths.
+  // Keep the real GitHub Pages URL in the browser while serving the matching
+  // generated HTML file from Vite's local preview directory.
   await page.route('**/*', async (route) => {
     const url = new URL(route.request().url())
-    if (url.origin === 'http://127.0.0.1:4173' && url.pathname.startsWith('/Portfolio/')) {
+    if (url.origin !== 'http://127.0.0.1:4173') {
+      await route.continue()
+      return
+    }
+
+    if (url.pathname === '/Portfolio/' || url.pathname === '/Portfolio/en/') {
+      const file = url.pathname.endsWith('/en/') ? 'dist/en/index.html' : 'dist/index.html'
+      await route.fulfill({ path: file })
+      return
+    }
+
+    if (url.pathname.startsWith('/Portfolio/')) {
       url.pathname = url.pathname.slice('/Portfolio'.length) || '/'
       await route.continue({ url: url.toString() })
       return
     }
+
     await route.continue()
   })
 })
