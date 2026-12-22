@@ -1,5 +1,5 @@
 import { act, renderHook } from '@testing-library/react'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { useTheme } from '../../../src/hooks/useTheme'
 
 describe('useTheme', () => {
@@ -7,6 +7,10 @@ describe('useTheme', () => {
     window.localStorage.clear()
     document.documentElement.removeAttribute('data-theme')
     window.matchMedia = vi.fn().mockReturnValue({ matches: false })
+  })
+
+  afterEach(() => {
+    vi.restoreAllMocks()
   })
 
   it('uses the saved theme when a valid preference exists', () => {
@@ -32,6 +36,31 @@ describe('useTheme', () => {
 
     expect(result.current.theme).toBe('dark')
     expect(document.documentElement.getAttribute('data-theme')).toBe('dark')
+  })
+
+  it('uses the system preference when local storage is unavailable', () => {
+    window.matchMedia.mockReturnValue({ matches: true })
+    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+      throw new DOMException('Storage unavailable', 'SecurityError')
+    })
+
+    const { result } = renderHook(() => useTheme())
+
+    expect(result.current.theme).toBe('light')
+    expect(document.documentElement.getAttribute('data-theme')).toBe('light')
+  })
+
+  it('keeps the theme functional when saving to local storage fails', () => {
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new DOMException('Storage unavailable', 'SecurityError')
+    })
+
+    const { result } = renderHook(() => useTheme())
+
+    act(() => result.current.toggleTheme())
+
+    expect(result.current.theme).toBe('light')
+    expect(document.documentElement.getAttribute('data-theme')).toBe('light')
   })
 
   it('toggles the theme and persists the new preference', () => {
