@@ -6,9 +6,10 @@ on:
       - maintenance/lot5-3-eslint10-vite8
     paths:
       - package.json
+      - .github/workflows/regenerate-lockfile.yml
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   lockfile:
@@ -28,12 +29,9 @@ jobs:
       - name: Regenerate npm lockfile
         run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
 
-      - name: Commit generated lockfile
-        run: |
-          git add package-lock.json
-          if git diff --cached --quiet; then
-            echo "The lockfile is already up to date."
-            exit 0
-          fi
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "chore: regenerate dependency lockfile"
-          git push origin HEAD:maintenance/lot5-3-eslint10-vite8
+      - name: Upload generated lockfile
+        uses: actions/upload-artifact@v6
+        with:
+          name: regenerated-package-lock
+          path: package-lock.json
+          if-no-files-found: error
