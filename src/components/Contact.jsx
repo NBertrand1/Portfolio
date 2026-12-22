@@ -5,6 +5,7 @@ import {
   LinkedInIcon,
   ArrowUpRightIcon,
 } from './Icons'
+import { buildMailtoUrl } from '../utils/contact'
 
 export default function Contact({ t, personalInfo }) {
   function handleSubmit(event) {
@@ -38,11 +39,9 @@ export default function Contact({ t, personalInfo }) {
       '',
       message,
     ].join('\n')
-    const encodedSubject = encodeURIComponent(subject)
-    const encodedMessage = encodeURIComponent(fullMessage)
 
     if (channel === 'email') {
-      window.location.href = `mailto:${personalInfo.email}?subject=${encodedSubject}&body=${encodedMessage}`
+      window.location.href = buildMailtoUrl(personalInfo.email, subject, fullMessage)
       return
     }
 

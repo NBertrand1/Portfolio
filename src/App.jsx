@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useTheme } from './hooks/useTheme'
 import { personalInfo, projects, content } from './data/portfolioData'
+import { getInitialLanguage, getLanguageDestination } from './utils/language'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
@@ -10,7 +11,7 @@ import Contact from './components/Contact'
 import Footer from './components/Footer'
 
 const baseUrl = import.meta.env.BASE_URL
-const initialLanguage = window.location.pathname.startsWith(`${baseUrl}en`) ? 'en' : 'fr'
+const initialLanguage = getInitialLanguage(window.location.pathname, baseUrl)
 
 export default function App() {
   const language = initialLanguage
@@ -20,8 +21,7 @@ export default function App() {
 
   function changeLanguage(nextLanguage) {
     if (nextLanguage === language) return
-    const destination = nextLanguage === 'en' ? `${baseUrl}en/` : baseUrl
-    window.location.assign(destination)
+    window.location.assign(getLanguageDestination(nextLanguage, baseUrl))
   }
 
   return (
