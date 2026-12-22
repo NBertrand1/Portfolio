@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -75,7 +75,7 @@ describe("dependency audit policy", () => {
     );
 
     expect(result.status).toBe(2);
-    expect(result.stderr).toContain("unknown or missing severity");
+    expect(result.stderr).toContain("missing or unknown severity");
   });
 
   it("reports npm audit execution errors", () => {
