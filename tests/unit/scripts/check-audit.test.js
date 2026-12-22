@@ -1,14 +1,11 @@
 import { spawnSync } from "node:child_process";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import process from "node:process";
-import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
-const auditScript = fileURLToPath(
-  new URL("../../../scripts/check-audit.mjs", import.meta.url),
-);
+const auditScript = resolve(process.cwd(), "scripts/check-audit.mjs");
 
 function runAudit(reportContent) {
   const directory = mkdtempSync(join(tmpdir(), "portfolio-audit-"));
