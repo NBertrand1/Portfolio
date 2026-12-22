@@ -16,7 +16,9 @@ export default defineConfig({
     },
   },
   test: {
-    environment: 'jsdom',
+    // Keep lightweight utility and source-contract tests in Node.
+    // DOM-dependent suites opt into jsdom individually.
+    environment: 'node',
     environmentOptions: {
       jsdom: {
         url: 'http://localhost/Portfolio/',
